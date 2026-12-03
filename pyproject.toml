@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bondengine"
+version = "1.0.0"
+description = "Deterministic, high-precision bond pricing engine (Yubi Engineering Campus Challenge, Problem 1)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+# Direct dependencies only; the full transitive set is pinned with hashes in requirements.lock.
+dependencies = [
+    "numpy==2.4.6",
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.27",
+]
+
+[project.scripts]
+bondengine = "bondengine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bondengine = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["stress: high-volume adversarial workloads"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

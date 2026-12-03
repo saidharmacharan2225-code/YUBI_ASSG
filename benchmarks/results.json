@@ -1,0 +1,81 @@
+{
+  "engine_price_cold_clean_quote": {
+    "p50_us": 513.4,
+    "p95_us": 2576.9,
+    "p99_us": 3436.1,
+    "max_us": 121742.7,
+    "mean_us": 895.3,
+    "n": 5000
+  },
+  "engine_price_warm_clean_quote": {
+    "p50_us": 332.1,
+    "p95_us": 1403.4,
+    "p99_us": 1838.7,
+    "max_us": 3783.8,
+    "mean_us": 463.8,
+    "n": 5000
+  },
+  "yield_solver_iterations": {
+    "mean": 2.0,
+    "max": 2,
+    "tolerance": "1e-30 on yield"
+  },
+  "decimal_price_from_yield": {
+    "p50_us": 78.9,
+    "p95_us": 333.2,
+    "p99_us": 426.1,
+    "max_us": 513.9,
+    "mean_us": 108.6,
+    "n": 5000
+  },
+  "decimal_yield_from_price": {
+    "p50_us": 206.7,
+    "p95_us": 971.0,
+    "p99_us": 1265.9,
+    "max_us": 2726.3,
+    "mean_us": 299.8,
+    "n": 5000
+  },
+  "avg_cashflows_per_bond": 63.0,
+  "batch_engine": {
+    "items": 20000,
+    "serial_items_per_s": 1069,
+    "workers": 4,
+    "parallel_items_per_s": 3832,
+    "speedup": 3.58,
+    "parallel_equals_serial": true
+  },
+  "numpy_vector_path": {
+    "bonds": 100000,
+    "matrix_shape": [
+      100000,
+      360
+    ],
+    "schedule_build_and_pack_s": 54.522,
+    "price_bonds_per_s": 347396,
+    "price_batch_ms": 287.86,
+    "yield_solve_bonds_per_s": 33591,
+    "yield_solve_ms": 2976.95,
+    "yield_solve_iterations": 49,
+    "yield_solve_converged_pct": 100.0,
+    "scenario_grid": "10000 bonds x 101 shocks",
+    "scenario_reprices_per_s": 627639,
+    "max_rel_price_error_vs_decimal": 7.537e-16,
+    "max_abs_yield_roundtrip_error": 4.059e-16
+  },
+  "cli_demo_wall_s": 0.29,
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 4,
+    "decimal_precision_digits": 50,
+    "workload_seeds": {
+      "scalar": 23,
+      "batch": 99,
+      "vector": 7
+    },
+    "quick_mode": false
+  }
+}
