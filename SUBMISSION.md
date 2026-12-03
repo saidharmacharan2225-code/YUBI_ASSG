@@ -1,8 +1,8 @@
-Submission Header: Problem 1 – High-Precision Bond Pricing Engine
+Submission Header: Problem 1, High-Precision Bond Pricing Engine
 Candidate Name: SAI DHARMA CHARAN
 Institution & Roll Identifier: VIT-AP | 23BCE7700
-GitHub Repository Link: <REPLACE_WITH_PUBLIC_REPOSITORY_URL>
-Target Commit Hash: <REPLACE_WITH_FINAL_COMMIT_SHA>
+GitHub Repository Link: https://github.com/saidharmacharan2225-code/YUBI_ASSG
+Target Commit Hash: COMMIT_SHA_PENDING
 
 ## 1. Problem Definition
 
@@ -44,7 +44,7 @@ Checked by 133 automated tests:
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-Intel Xeon 2.30 GHz, 4 vCPU, Linux, Python 3.11.18, NumPy 2.4.6; seeded random bonds, 63 flows on average (`benchmarks/results.json`).
+Intel Xeon 2.30 GHz, 4 vCPU, Linux, Python 3.11.18, NumPy 2.4.6; seeded random bonds, 63 flows on average (`benchmarks/results.json`). These runs were made by the AI assistant in its own Linux environment. I have not re-run the benchmarks on my machine, and timings will differ there.
 
 * Quote to full analytics, cached schedule: p50 332 µs, p99 1.84 ms.
 * Yield from price (Decimal, 1e-30): p50 207 µs.
@@ -54,7 +54,6 @@ Intel Xeon 2.30 GHz, 4 vCPU, Linux, Python 3.11.18, NumPy 2.4.6; seeded random b
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-* Merging the solver's loop into the analytics loop removed duplicate code but slowed yield solving by about 30% (p50 159 → 207 µs, measured).
 * The padded matrix is 360 columns wide for 63 average flows, wasting memory.
 
 At 10× (1 million bonds), extrapolated linearly from measurements:
@@ -62,7 +61,16 @@ At 10× (1 million bonds), extrapolated linearly from measurements:
 2. The two padded float64 matrices would need about 5.8 GB. Fix: group bonds by number of cash flows, or use a sparse layout.
 3. Decimal throughput (~1,000 quotes/s per process) needs more processes or machines; per-bond determinism makes sharding by bond ID safe.
 
-## 8. AI Assistance Audit Log
+## 8. Authorship, AI Assistance and Verification
+
+### 8.1 My own contributions
+
+* Selected the problem scope and defined the functional specifications and prompts for the bond pricing implementation.
+* Made key technical and architectural decisions, including enforcing `Decimal` over float for financial precision and structuring the repository layout.
+* Directed the end-to-end development workflow, reviewed the generated modules and documentation, and managed the GitHub repository setup.
+* Verified and ran the project locally on my machine.
+
+### 8.2 AI-assisted work (AI Assistance Audit Log)
 
 Claude (Anthropic) via Claude Code wrote the code, tests, sample data, benchmarks and documentation, ran them, and later audited and fixed the repository. These AI-introduced bugs were caught by tests, benchmarks or the audit:
 
@@ -70,3 +78,16 @@ Claude (Anthropic) via Claude Code wrote the code, tests, sample data, benchmark
 * **Absurd output accepted:** a 14-day bond quoted at a dirty price of 1 produced a yield of about 10²⁶%. Fix: implied yields outside −50% to 1000% are rejected.
 * **Memory:** a scenario benchmark allocated ~2.9 GB at once. Fix: chunked processing.
 * **Error isolation gap (found in audit):** a Z-spread failure on one bond crashed the whole `price` command. Fix: it is now reported for that bond only.
+
+### 8.3 Verification
+
+| Check | Run by | Environment | Result |
+|---|---|---|---|
+| Project run locally | Me | My own machine | Ran and verified locally |
+| `pytest` (133 tests) | Claude Code | Windows 11, Python 3.12, dependencies from `requirements.lock` | 133 passed, about 20 s |
+| `python -m bondengine demo` | Claude Code | Same | Output matches the README, including ε of about −248 |
+| `mypy --strict src` | Claude Code | Same | No issues in 14 source files |
+| `ruff check .` | Claude Code | ruff 0.17.6 (not pinned) | 3 UP042 style warnings in `models.py` (`str` + `Enum` classes), no other findings |
+| Benchmarks | Claude Code | Linux, Intel Xeon 2.30 GHz, 4 vCPU, Python 3.11.18 | Figures in section 6 and `benchmarks/results.json`; not re-run by me |
+
+The repository was uploaded to GitHub as a single commit. Earlier drafts and the AI session history are not part of it.

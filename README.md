@@ -17,7 +17,7 @@ Requires Python 3.11, 3.12 or 3.13 and `make`. Run from the repository root.
 ```bash
 make install   # creates .venv and installs the hash-pinned dependencies from requirements.lock
 make run       # prices data/quotes.csv and runs the auction example (about 0.3 s)
-make test      # runs the test suite (133 tests, about 10 s)
+make test      # runs the test suite (133 tests, about 20 s)
 make benchmark # writes benchmarks/results.json (about 2 minutes)
 ```
 
@@ -129,12 +129,14 @@ can judge it.
 * **Adversarial inputs:** extreme yields and prices, a 1,199-flow bond, floats, NaN, infinity, misaligned first coupon dates, matured bonds, implausible quotes (implied yield outside −50% to 1000% is rejected), and a 3,000-bond random book.
 * **CSV loaders and CLI:** line numbers, duplicates, bad values, JSON output, and the exit code and message for each kind of bad input.
 
-Lint and type checks are configured in `pyproject.toml`. `ruff check` and `mypy --strict src` both pass; neither is a project dependency.
+Lint and type checks are configured in `pyproject.toml`; neither tool is a project dependency. `mypy --strict src` passes. `ruff check` (version 0.17.6, not pinned) reports 3 UP042 style warnings in `models.py`, where enum classes inherit from both `str` and `Enum`.
 
 ## Benchmarks
 
 `benchmarks/run_benchmarks.py` generates random bonds from fixed seeds and writes
-`benchmarks/results.json`. Measured on a 4-vCPU Intel Xeon @ 2.30 GHz, Linux, Python 3.11.18:
+`benchmarks/results.json`. The figures below were measured by the AI assistant in its own
+environment (4-vCPU Intel Xeon @ 2.30 GHz, Linux, Python 3.11.18) and have not been
+re-run on another machine:
 
 | Measurement | Result |
 |---|---|
@@ -147,8 +149,7 @@ Lint and type checks are configured in `pyproject.toml`. `ruff check` and `mypy 
 | NumPy vs Decimal, largest relative price difference | 7.5e-16 |
 
 Bonds in this workload average 63 remaining cash flows. Timings vary between
-machines and runs. A separate check on a single 10-year semi-annual bond gave
-34 µs for price-from-yield and 91 µs for yield-from-price.
+machines and runs.
 
 ## Limitations
 
