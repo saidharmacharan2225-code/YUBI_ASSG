@@ -1,4 +1,3 @@
-"""Command-line interface: `python -m bondengine {price,auction,demo}`."""
 
 from __future__ import annotations
 
@@ -59,7 +58,6 @@ def cmd_price(args: argparse.Namespace) -> int:
     outcomes = engine.price_batch(pairs, workers=args.workers) + orphan
     elapsed = time.perf_counter() - t0
 
-    # Z-spread is optional; a failure for one bond is reported, never fatal.
     zs: dict[int, Decimal] = {}
     z_errors: list[str] = []
     if args.curve is not None and pairs:
