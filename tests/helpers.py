@@ -1,4 +1,3 @@
-"""Test helpers: a default term sheet and Hypothesis strategies for random bonds."""
 
 from __future__ import annotations
 
