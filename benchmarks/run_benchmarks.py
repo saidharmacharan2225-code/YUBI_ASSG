@@ -1,8 +1,4 @@
-"""Reproducible benchmark harness. Usage: python benchmarks/run_benchmarks.py [--out results.json] [--quick]
 
-Workloads are generated from a fixed seed (no hand-picked bonds), covering every
-day count, frequency, business-day rule, stub and ex-coupon setting.
-"""
 
 from __future__ import annotations
 
@@ -104,7 +100,6 @@ def main() -> int:
     results: dict[str, object] = {}
 
     book = random_book(n_scalar, seed=23)
-    # 1. Cold end-to-end quote -> analytics (schedule build + yield solve + risk), per bond.
     _build_schedule_cached.cache_clear()
     cold: list[float] = []
     priced: list[PricingResult] = []
@@ -114,7 +109,6 @@ def main() -> int:
         cold.append(time.perf_counter() - t0)
         priced.append(r)
     results["engine_price_cold_clean_quote"] = percentiles(cold)
-    # 2. Warm (schedule cached), the steady state for intraday re-quotes.
     warm = [timed(lambda b=b, q=q: engine.price(b, q)) for b, q in book]
     results["engine_price_warm_clean_quote"] = percentiles(warm)
     iters = [r.solver_iterations for r in priced]
@@ -124,7 +118,6 @@ def main() -> int:
         "tolerance": "1e-30 on yield",
     }
 
-    # 3. Exact Decimal primitives on prebuilt profiles.
     profiles = [cashflow_profile(b, SETTLE, engine.calendar) for b, _ in book]
     ys = [r.yield_to_maturity for r in priced]
     results["decimal_price_from_yield"] = percentiles(
@@ -136,7 +129,6 @@ def main() -> int:
     )
     results["avg_cashflows_per_bond"] = round(statistics.fmean(len(p.amounts) for p in profiles), 1)
 
-    # 4. Batch throughput through the engine, serial vs process pool (bit-identical outputs).
     big = random_book(n_batch, seed=99)
     _build_schedule_cached.cache_clear()
     t1 = timed(lambda: engine.price_batch(big, workers=1))
@@ -155,7 +147,6 @@ def main() -> int:
         "parallel_equals_serial": par_out == serial_out,
     }
 
-    # 5. NumPy vector path.
     vec_book = random_book(n_vec, seed=7)
     t0 = time.perf_counter()
     vprofiles = [cashflow_profile(b, SETTLE, engine.calendar) for b, _ in vec_book]
@@ -200,7 +191,6 @@ def main() -> int:
         "max_abs_yield_roundtrip_error": float(f"{ydiff:.3e}"),
     }
 
-    # 6. One-command demo wall time.
     t0 = time.perf_counter()
     subprocess.run(
         [sys.executable, "-m", "bondengine", "demo"],
