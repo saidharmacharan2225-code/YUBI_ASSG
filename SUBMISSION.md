@@ -63,7 +63,7 @@ At 10× (1 million bonds), extrapolated linearly from measurements:
 
 
 
-### 8.1 My own contributions
+### 8 My own contributions
 
 * Selected the problem scope and defined the functional specifications and prompts for the bond pricing implementation.
 * Made key technical and architectural decisions, including enforcing `Decimal` over float for financial precision and structuring the repository layout.
@@ -76,7 +76,7 @@ At 10× (1 million bonds), extrapolated linearly from measurements:
 * **Memory:** a scenario benchmark allocated ~2.9 GB at once. Fix: chunked processing.
 * **Error isolation gap (found in audit):** a Z-spread failure on one bond crashed the whole `price` command. Fix: it is now reported for that bond only.
 
-### 8.2 Verification
+### 8.1 Verification
 
 | Check | Run by | Environment | Result |
 |---|---|---|---|
