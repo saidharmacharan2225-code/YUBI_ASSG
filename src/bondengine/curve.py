@@ -1,4 +1,3 @@
-"""Zero-coupon discount curve and Z-spread (spread over the curve) pricing."""
 
 from __future__ import annotations
 
@@ -16,12 +15,7 @@ _DAYS_PER_YEAR = Decimal(365)
 
 @dataclass(frozen=True, slots=True)
 class ZeroCurve:
-    """Continuously-compounded zero rates at pillar tenors (years, ACT/365F).
-
-    Linear interpolation on rates, flat extrapolation at both ends. Linear-on-rate
-    keeps forward rates bounded and is trivially explainable; see SUBMISSION.md
-    for the monotone-convex alternative.
-    """
+    
 
     as_of: dt.date
     tenors: tuple[Decimal, ...]
@@ -71,7 +65,6 @@ def dirty_price_from_curve(profile: CashflowProfile, curve: ZeroCurve, spread: D
         (a * curve.discount(t, spread) for a, t in zip(profile.amounts, times, strict=True)),
         start=ZERO,
     )
-    # Forward the PV from the curve date to settlement.
     return pv / curve.discount(t_settle, spread) if t_settle > ZERO else pv
 
 
@@ -107,4 +100,4 @@ def z_spread(
             hi = mid
         if hi - lo <= tolerance:
             return (lo + hi) / 2
-    raise ConvergenceError("z-spread did not converge")  # pragma: no cover
+    raise ConvergenceError("z-spread did not converge")  # here pragma: no cover
