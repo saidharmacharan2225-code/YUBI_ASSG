@@ -1,4 +1,3 @@
-"""Deterministic, high-precision bond pricing engine (Yubi Engineering Campus Challenge, Problem 1)."""
 
 from .calendar import HolidayCalendar
 from .engine import PricingEngine, PricingFailure
