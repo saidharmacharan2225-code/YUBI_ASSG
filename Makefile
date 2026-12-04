@@ -1,6 +1,4 @@
-# All targets run from the repository root.
-# `make install` creates .venv with the exact, hash-verified dependency set.
-# Override the interpreter with e.g. `make test PY=python3` (the Docker image does this).
+
 BASE_PYTHON ?= python3
 PY ?= .venv/bin/python
 export PYTHONPATH := src
