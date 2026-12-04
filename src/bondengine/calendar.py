@@ -1,4 +1,3 @@
-"""Business-day calendar and date-rolling rules."""
 
 from __future__ import annotations
 
@@ -26,12 +25,7 @@ def is_month_end(d: dt.date) -> bool:
 
 
 def add_months(anchor: dt.date, months: int, *, end_of_month: bool) -> dt.date:
-    """Shift ``anchor`` by a signed number of months.
-
-    Always computed from the *anchor*, never iteratively from the previous
-    result, so day-of-month never drifts (31 Aug -> 28 Feb -> 31 Aug, not 28 Aug).
-    With ``end_of_month`` and a month-end anchor, results are month-ends.
-    """
+ 
     total = anchor.year * 12 + (anchor.month - 1) + months
     year, month = divmod(total, 12)
     month += 1
@@ -45,7 +39,6 @@ def add_months(anchor: dt.date, months: int, *, end_of_month: bool) -> dt.date:
 
 @dataclass(frozen=True, slots=True)
 class HolidayCalendar:
-    """Weekends plus an explicit holiday set. Immutable, so safe to share across workers."""
 
     name: str = "WEEKEND_ONLY"
     holidays: frozenset[dt.date] = field(default_factory=frozenset)
@@ -65,7 +58,6 @@ class HolidayCalendar:
             return self._roll(d, +1)
         if convention is BusinessDayConvention.PRECEDING:
             return self._roll(d, -1)
-        # MODIFIED_FOLLOWING: following, unless that crosses into the next month.
         fwd = self._roll(d, +1)
         return fwd if fwd.month == d.month else self._roll(d, -1)
 
@@ -81,7 +73,7 @@ class HolidayCalendar:
 
     def _roll(self, d: dt.date, step: int) -> dt.date:
         out = d
-        for _ in range(366):  # a calendar with a full year of holidays is a data error
+        for _ in range(366):  # a calendar with a full year of holidays is  data error
             out += dt.timedelta(days=step)
             if self.is_business_day(out):
                 return out
