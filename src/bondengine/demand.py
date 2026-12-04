@@ -1,17 +1,4 @@
-"""Price elasticity of demand for a bond issue, from an order book of bids.
 
-Use case: an issuer (or arranger running a book-build) holds a set of bids
-(price, quantity). Cumulative demand at price P is the total quantity bid at P
-or better. We
-
-1. compute the exact, deterministic cut-off price (uniform-price / Dutch rule):
-   the highest price at which cumulative demand covers the issue size;
-2. fit a constant-elasticity demand curve Q = A * P**eps by log-log OLS, giving
-   eps (% change in demand per 1% change in price) with a standard error;
-3. translate eps into yield space using the bond's price-yield elasticity, so a
-   desk can answer "if we tighten the cut-off yield by 5 bp, how much demand do
-   we lose?".
-"""
 
 from __future__ import annotations
 
@@ -46,8 +33,8 @@ class DemandCurvePoint:
 
 @dataclass(frozen=True, slots=True)
 class ElasticityFit:
-    elasticity: float  # d ln Q / d ln P
-    log_scale: float  # ln A
+    elasticity: float 
+    log_scale: float  
     std_error: float
     r_squared: float
     n_points: int
@@ -105,7 +92,6 @@ def uniform_price_cutoff(bids: Sequence[Bid], issue_size: Decimal) -> AuctionOut
                 pro_rata_fill_at_cutoff=fill,
             )
         above = point.cumulative_quantity
-    # Undersubscribed: everything is allotted at the lowest bid price.
     return AuctionOutcome(
         cutoff_price=curve[-1].price,
         allotted=total,
