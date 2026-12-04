@@ -8,7 +8,6 @@ version = "1.0.0"
 description = "Deterministic, high-precision bond pricing engine (Yubi Engineering Campus Challenge, Problem 1)"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
-# Direct dependencies only; the full transitive set is pinned with hashes in requirements.lock.
 dependencies = [
     "numpy==2.4.6",
     "pydantic==2.14.4",
