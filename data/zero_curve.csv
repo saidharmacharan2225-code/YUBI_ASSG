@@ -1,4 +1,3 @@
-# Continuously-compounded zero rates (ACT/365F tenors) as of the curve date
 tenor_years,zero_rate
 0.25,0.0560
 0.5,0.0575
