@@ -1,4 +1,3 @@
-"""Pricing engine facade: quote in, full analytics out, with per-item error isolation."""
 
 from __future__ import annotations
 
@@ -32,7 +31,6 @@ Outcome = PricingResult | PricingFailure
 
 
 class PricingEngine:
-    """Stateless apart from an immutable calendar, so instances are freely shareable."""
 
     def __init__(self, calendar: HolidayCalendar | None = None) -> None:
         self.calendar = calendar or HolidayCalendar()
@@ -62,12 +60,10 @@ class PricingEngine:
                 raise PricingError("clean price plus accrued interest is not positive")
             y, iterations = yield_from_dirty_price(profile, dirty)
             if not (MIN_YIELD < y < MAX_YIELD):
-                # Mathematically valid but economically implausible: almost always a
-                # fat-fingered or stale quote. Refuse rather than publish it.
+                
                 raise PricingError(f"implied yield {y:.6E} outside plausible band ({MIN_YIELD}, {MAX_YIELD})")
         risk = risk_measures(profile, y)
-        # Round dirty and accrued once, then derive clean from the rounded pair so the
-        # published identity dirty == clean + accrued holds exactly (see SUBMISSION.md §8).
+       
         dirty_q = quantize(dirty, PRICE_QUANTUM)
         accrued_q = quantize(profile.accrued, PRICE_QUANTUM)
         return PricingResult(
@@ -91,7 +87,7 @@ class PricingEngine:
     def try_price(self, bond: Bond, quote: Quote) -> Outcome:
         try:
             return self.price(bond, quote)
-        except (ValueError, ArithmeticError) as exc:  # PricingError is a ValueError
+        except (ValueError, ArithmeticError) as exc:  
             return PricingFailure(bond.bond_id, type(exc).__name__, str(exc))
 
     def price_batch(
