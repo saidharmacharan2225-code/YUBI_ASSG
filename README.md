@@ -15,16 +15,16 @@ access or API keys are needed.
 Requires Python 3.11, 3.12 or 3.13 and `make`. Run from the repository root.
 
 ```bash
-make install   # creates .venv and installs the hash-pinned dependencies from requirements.lock
-make run       # prices data/quotes.csv and runs the auction example (about 0.3 s)
-make test      # runs the test suite (133 tests, about 20 s)
-make benchmark # writes benchmarks/results.json (about 2 minutes)
+make install  
+make run       
+make test     
+make benchmark 
 ```
 
 Docker (needs internet access to pull the base image and packages from PyPI):
 
 ```bash
-docker build -t yubi-bondengine .   # the build also runs the test suite
+docker build -t yubi-bondengine .   
 docker run --rm yubi-bondengine     # runs the same demo as `make run`
 ```
 
@@ -36,7 +36,7 @@ PYTHONPATH=src .venv/bin/python -m bondengine price \
     --bonds data/bonds.csv --quotes data/quotes.csv \
     --holidays data/holidays_in.csv --curve data/zero_curve.csv
 
-# Auction cut-off and demand elasticity for a new issue
+
 PYTHONPATH=src .venv/bin/python -m bondengine auction \
     --bonds data/bonds.csv --bond-id NEWISS-7.10-2035 \
     --bids data/auction_bids.csv --issue-size 10000000000 --trade-date 2026-12-03
