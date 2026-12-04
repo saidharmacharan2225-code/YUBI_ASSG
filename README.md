@@ -64,7 +64,7 @@ flowchart LR
     EN --> CLI[cli.py: table or JSON]
 ```
 
-For one quote:
+For one quote;
 
 1. The settlement date is the trade date plus `settlement_days` business days on the
    holiday calendar.
