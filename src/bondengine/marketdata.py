@@ -1,8 +1,4 @@
-"""CSV loaders for term sheets, quotes, holidays, curves and bid books.
 
-Each loader validates row by row and returns (good rows, row errors) so a single
-malformed record never takes down a whole pricing run.
-"""
 
 from __future__ import annotations
 
@@ -30,7 +26,6 @@ class RowError:
 
 
 def _read_numbered_rows(path: Path) -> list[tuple[int, dict[str, str]]]:
-    """Rows with their 1-based physical line numbers; blank and '#' lines skipped."""
     with path.open(newline="", encoding="utf-8") as fh:
         kept = [(n, line) for n, line in enumerate(fh, start=1) if line.strip() and not line.lstrip().startswith("#")]
     if not kept:
