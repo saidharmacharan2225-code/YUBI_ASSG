@@ -1,8 +1,3 @@
-"""Shared fixtures and the Hypothesis profile.
-
-Hypothesis runs derandomized (fixed seed derived from each test), so the suite
-is itself deterministic: the same commit always explores the same examples.
-"""
 
 from __future__ import annotations
 
