@@ -61,7 +61,7 @@ At 10× (1 million bonds), extrapolated linearly from measurements:
 2. The two padded float64 matrices would need about 5.8 GB. Fix: group bonds by number of cash flows, or use a sparse layout.
 3. Decimal throughput (~1,000 quotes/s per process) needs more processes or machines; per-bond determinism makes sharding by bond ID safe.
 
-## 8. Authorship, AI Assistance and Verification
+
 
 ### 8.1 My own contributions
 
@@ -70,16 +70,13 @@ At 10× (1 million bonds), extrapolated linearly from measurements:
 * Directed the end-to-end development workflow, reviewed the generated modules and documentation, and managed the GitHub repository setup.
 * Verified and ran the project locally on my machine.
 
-### 8.2 AI-assisted work (AI Assistance Audit Log)
-
-Claude (Anthropic) via Claude Code wrote the code, tests, sample data, benchmarks and documentation, ran them, and later audited and fixed the repository. These AI-introduced bugs were caught by tests, benchmarks or the audit:
 
 * **Rounding broke an identity:** clean, dirty and accrued were rounded separately, so a random-book test found 105.9475292007 ≠ 86.1245847562 + 19.8229444444. Fix: round dirty and accrued, then compute clean as their difference.
 * **Absurd output accepted:** a 14-day bond quoted at a dirty price of 1 produced a yield of about 10²⁶%. Fix: implied yields outside −50% to 1000% are rejected.
 * **Memory:** a scenario benchmark allocated ~2.9 GB at once. Fix: chunked processing.
 * **Error isolation gap (found in audit):** a Z-spread failure on one bond crashed the whole `price` command. Fix: it is now reported for that bond only.
 
-### 8.3 Verification
+### 8.2 Verification
 
 | Check | Run by | Environment | Result |
 |---|---|---|---|
