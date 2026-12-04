@@ -1,4 +1,3 @@
-"""Day-count fractions (ISDA 2006 §4.16, ICMA Rule 251). Exact Decimal results."""
 
 from __future__ import annotations
 
@@ -17,7 +16,7 @@ def _days_30_360(start: dt.date, end: dt.date, *, european: bool) -> int:
     if european:
         d1 = min(d1, 30)
         d2 = min(d2, 30)
-    else:  # 30/360 Bond Basis (ISDA 4.16(f))
+    else:  
         d1 = min(d1, 30)
         if d2 == 31 and d1 == 30:
             d2 = 30
@@ -82,6 +81,5 @@ def year_fraction_raw(
     raise ValueError(f"unsupported day count {convention}")  # pragma: no cover
 
 
-#: Public entry point; ``year_fraction_raw`` skips the context switch for callers
-#: that are already running inside the engine context (hot loops).
+
 year_fraction = in_engine_context(year_fraction_raw)
